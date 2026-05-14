@@ -1,16 +1,16 @@
 package com.example
 
-import io.ktor.server.application.*
-import com.fasterxml.jackson.databind.*
+import com.fasterxml.jackson.databind.SerializationFeature
 import io.ktor.serialization.jackson.*
+import io.ktor.server.application.*
 import io.ktor.server.plugins.contentnegotiation.*
-import io.ktor.server.response.*
-import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
+import java.text.SimpleDateFormat
 
 fun Application.configureSerialization() {
     install(ContentNegotiation) {
         jackson {
-                enable(SerializationFeature.INDENT_OUTPUT)
-            }
+            enable(SerializationFeature.INDENT_OUTPUT)
+            dateFormat = SimpleDateFormat("yyyy-MM-dd")
+        }
     }
 }
